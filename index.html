@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DailyBoard</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+
+<body>
+
+<header>
+
+    <div>
+
+        <h1>DailyBoard</h1>
+
+        <p>
+            Selamat datang di ruang produktivitas!
+        </p>
+
+    </div>
+
+
+    <div class="header-button">
+
+        <button id="btnTema">
+            🌙
+        </button>
+
+        <button id="btnTambah">
+            + Tugas Baru
+        </button>
+
+    </div>
+
+</header>
+
+
+
+<main>
+
+
+    <!-- TUGAS -->
+
+    <section class="card">
+
+        <div class="judul">
+
+            <h2>
+                📋 Daftar Tugas
+            </h2>
+
+            <span id="jumlahTugas">
+                0 tugas
+            </span>
+
+        </div>
+
+
+        <!-- FILTER TUGAS -->
+
+        <div class="filter-tugas">
+
+            <button id="btnSemua">
+                Semua
+            </button>
+
+            <button id="btnSelesai">
+                Selesai
+            </button>
+
+            <button id="btnBelumSelesai">
+                Belum Selesai
+            </button>
+
+        </div>
+
+
+        <input
+            type="text"
+            id="cariTugas"
+            placeholder="🔎 Cari tugas..."
+        >
+
+
+        <p class="info-drag">
+            ↕️ Geser tugas untuk mengubah urutan
+        </p>
+
+
+        <div id="daftarTugas"></div>
+
+    </section>
+
+
+
+    <div class="grid">
+
+
+        <!-- CATATAN -->
+
+        <section class="card">
+
+            <section class="catatan">
+
+                <h3>
+                    📝 Catatan
+                </h3>
+
+
+                <textarea
+                    id="inputCatatan"
+                    placeholder="Tulis catatan..."
+                ></textarea>
+
+
+                <button id="btnSimpanCatatan">
+                    💾 Simpan Catatan
+                </button>
+
+
+                <p id="statusCatatan"></p>
+
+
+                <div id="daftarCatatan"></div>
+
+            </section>
+
+        </section>
+
+
+
+        <!-- AGENDA -->
+
+        <section class="card">
+
+            <h2>
+                📅 Agenda
+            </h2>
+
+
+            <div class="agenda">
+
+                <b>
+                    Hari ini
+                </b>
+
+                <p>
+                    Belajar dan mengerjakan tugas
+                </p>
+
+            </div>
+
+
+            <div class="agenda">
+
+                <b>
+                    Besok
+                </b>
+
+                <p>
+                    Mengumpulkan tugas sekolah
+                </p>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- KUTIPAN -->
+
+        <section class="card">
+
+            <h2>
+                💡 Kutipan Hari Ini
+            </h2>
+
+
+            <p class="kutipan">
+
+                "Jangan takut berjalan pelan,
+                takutlah jika berhenti."
+
+            </p>
+
+        </section>
+
+
+
+        <!-- CUACA -->
+
+        <section class="weather-card">
+
+
+            <div class="weather-head">
+
+                <div>
+
+                    <small>
+                        CUACA SEKARANG
+                    </small>
+
+                    <h2>
+                        Weather
+                    </h2>
+
+                </div>
+
+
+                <span class="weather-icon">
+                    ☁
+                </span>
+
+            </div>
+
+
+
+            <div class="weather-search">
+
+                <input
+                    type="text"
+                    id="inputKota"
+                    placeholder="Cari nama kota..."
+                >
+
+
+                <button id="btnCariCuaca">
+                    Cari
+                </button>
+
+            </div>
+
+
+
+            <div
+                id="hasilCuaca"
+                class="weather-result"
+            >
+
+                <p class="weather-empty">
+
+                    Masukkan nama kota
+                    untuk melihat cuaca.
+
+                </p>
+
+            </div>
+
+
+        </section>
+
+    </div>
+
+</main>
+
+
+
+<!-- MODAL EDIT CATATAN -->
+
+<div
+    id="modalEditCatatan"
+    class="modal-catatan"
+>
+
+    <div class="isi-modal">
+
+
+        <h3>
+            ✏️ Edit Catatan
+        </h3>
+
+
+        <textarea
+            id="inputEditCatatan"
+            placeholder="Edit catatan..."
+        ></textarea>
+
+
+        <div class="tombol-modal">
+
+
+            <button id="btnBatalEdit">
+
+                Batal
+
+            </button>
+
+
+            <button id="btnSimpanEdit">
+
+                Simpan
+
+            </button>
+
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- SCRIPT -->
+
+<script src="storage.js"></script>
+
+<script src="tugas.js"></script>
+
+<script src="catatan.js"></script>
+
+<script src="api.js"></script>
+
+<script src="script.js"></script>
+
+
+
+<!-- DARK MODE -->
+
+<script>
+
+const tombolTema =
+    document.getElementById("btnTema");
+
+
+tombolTema.addEventListener(
+    "click",
+    function () {
+
+        document.body.classList.toggle("dark");
+
+
+        if (
+            document.body.classList.contains("dark")
+        ) {
+
+            tombolTema.textContent = "☀️";
+
+            localStorage.setItem(
+                "tema",
+                "dark"
+            );
+
+        } else {
+
+            tombolTema.textContent = "🌙";
+
+            localStorage.setItem(
+                "tema",
+                "light"
+            );
+
+        }
+
+    }
+);
+
+
+
+if (
+    localStorage.getItem("tema") === "dark"
+) {
+
+    document.body.classList.add("dark");
+
+    tombolTema.textContent = "☀️";
+
+} else {
+
+    document.body.classList.remove("dark");
+
+    tombolTema.textContent = "🌙";
+
+}
+
+</script>
+
+
+</body>
+
+</html>
